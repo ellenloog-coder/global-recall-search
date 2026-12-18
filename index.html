@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src https://globalrecalls.oecd.org https://www.gov.uk https://data.economie.gouv.fr;script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';object-src 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src https://www.saferproducts.gov https://globalrecalls.oecd.org https://www.gov.uk https://data.economie.gouv.fr;script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';object-src 'none';form-action 'none'">
 <title>全球召回检索 · 在线版</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#192e46;background:#f5f7fa}
@@ -27,7 +27,7 @@ dialog{margin:auto;width:min(670px,94vw);max-height:85vh;overflow:auto;padding:2
 @media(max-width:780px){header{padding:18px 0}.row{grid-template-columns:1fr 1fr;gap:5px;padding:13px}.row b{grid-column:1/-1;grid-row:1}.row span:nth-child(4){grid-column:1/-1}.head,.arrow{display:none}.filters label{width:calc(50% - 6px);font-size:12px}.filters select,.filters input{flex:1;padding:8px 4px}.go{padding:10px 16px}.search input{font-size:14px;padding:9px 5px}nav{font-size:11px}.filters{margin:0}.pager{justify-content:center}}
 .examples{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;margin-top:12px;color:#c6d8e6}.examples button{color:#e4f3ff;background:#203f5e;border:1px solid #486582;padding:4px 11px;border-radius:16px}.examples button:hover{background:#30557a}.examples span:last-child{margin-left:auto}@media(max-width:780px){.examples span:last-child{width:100%;margin-top:5px}}
 #network{font-size:13px;color:#dfedff}#network input{vertical-align:middle}#alias,#latest{font-size:13px;color:#25577b;margin:5px 0}#alias:empty,#latest:empty{display:none}#addresses .archive{background:#f4f8fd;padding:12px 16px}#addresses p{margin-bottom:5px}#body p{line-height:1.75}
-#export-options,#export-options label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#export-options{justify-content:flex-end;margin:0 0 14px}#export-options label{color:#445a71}#export-options select{font-size:14px}
+#export-options,#export-options label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#export-layout{max-width:100%}#export-options label{max-width:100%}#export-options{justify-content:flex-end;margin:0 0 14px}#export-options label{color:#445a71}#export-options select{font-size:14px}
 @media(max-width:540px){#export-options{justify-content:flex-start}#export-options select{max-width:180px}}
 #board h2,#manualForm h2{font-size:18px;margin:12px 0}
 #tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 12px}
@@ -61,23 +61,25 @@ dialog{margin:auto;width:min(670px,94vw);max-height:85vh;overflow:auto;padding:2
 <header><div class="wrap"><nav><span>PRODUCT SAFETY　 /　在线版</span><a href="#src" id="open">查看数据源 ↓</a></nav>
 <h1>全球召回检索</h1><p>查询监管机构公开的召回、产品安全警报与事故公报。多个备选词可用逗号隔开。</p>
 <form id="form" class="search"><input id="q" type="search" aria-label="关键词" placeholder="输入品牌、产品、公告编号、型号或批次" autocomplete="off"><button class="go">搜索</button></form>
-<div class="examples"><span>试搜</span><button type="button">空气炸锅</button><button type="button">吹风机</button><button type="button">充电宝</button><label id="network" hidden><input type="checkbox" checked id="online"> 另外向 OECD 发送关键词补查（限公开词，最多 3 词，每词 20 条）</label><span>点击结果查看原文</span></div>
+<div class="examples"><span>试搜</span><button type="button">空气炸锅</button><button type="button">吹风机</button><button type="button">充电宝</button><label id="network" hidden><input type="checkbox" checked id="online"> 每次搜索联网查询美国 CPSC、OECD、英国 GOV.UK、法国 RappelConso（仅输入公开词，最多 3 组）</label><span>点击结果查看原文</span></div>
 </div></header><main>
 <style>
 #syncBox{margin-top:18px;padding:13px 17px 12px;border:1px solid #d4e0eb;border-left:4px solid #3c73ab;border-radius:9px;background:white;font-size:14px}
 #syncBox[data-health=ok]{border-left-color:#128064}#syncBox[data-health=failed],#syncBox[data-health=partial]{border-left-color:#b16a19}
 #syncBox details{margin-top:6px;font-size:13px;color:#4a6280}#syncBox summary{font-weight:500}
 #syncNow{padding:6px 13px;font-size:13px;color:#125798}#syncState{font-weight:600}#syncStats{color:#415978}
+#latest{overflow-wrap:anywhere;line-height:1.7}#latest[data-health]{background:#eef7f5;color:#115849;padding:10px 14px;border-radius:7px}
+#latest[data-health=partial]{background:#fff6e9;color:#85460c}
 </style>
 <section id="syncBox" aria-label="联网状态">
  <div class="line"><span id="syncState" role="status">正在准备联网检查…</span><span id="syncStats"></span><button id="syncNow" disabled>重新联网检查</button></div>
- <details><summary>查看本次联网范围</summary><p id="syncReport">打开页面时自动读取最新公开索引。当前结果仅保留在此页面。</p></details>
+ <details><summary>查看打开页面时的检查范围</summary><p id="syncReport">打开页面时自动读取最新公开索引。当前结果仅保留在此页面。</p></details>
 </section>
 
 <div class="filters"><label>市场<select id="country"><option value="">全部市场</option></select></label><label>来源<select id="feed"><option value="">全部来源</option></select></label>
 <label>从<input id="start" type="date"></label><label>至<input id="end" type="date"></label><button id="clear">重置</button></div>
-<div id="export-options"><label>Excel 格式<select id="export-layout"><option value="detail">召回明细</option><option value="evidence">关联公告</option></select></label></div>
-<div class="line note" id="summary"></div><div id="alias"></div><div id="latest" aria-live="polite"></div><div class="line"><b id="num" aria-live="polite">正在载入基础库…</b><span class="note">同类结果按来源日期排序，跨市场和语言版本可能重复</span></div>
+<div id="export-options"><label>Excel 格式<select id="export-layout"><option value="detail">召回明细＋失效经验＋关联公告</option><option value="evidence">关联公告＋失效经验</option></select></label></div>
+<div class="line note" id="summary"></div><div id="alias"></div><div id="latest" aria-live="polite"></div><div class="line"><b id="num" aria-live="polite">正在载入基础库…</b><span class="note">按来源日期从新到旧排列，跨市场和语言版本可能重复</span></div>
 <div id="rows"></div><div class="pager"><button id="prev">上一页</button><span id="pg"></span><button id="next">下一页</button></div>
 <p class="note">检索范围包括已采集的标题、编号与可用正文。每项须回查原文确认品牌、产品和措施。市场指通报地或来源地，日期可能为更新日。未命中不代表没有召回。</p>
 <details id="src"><summary>数据源与人工核查</summary><div id="addresses"><section id="board">
@@ -214,7 +216,11 @@ let data=[],hits=[],page=0,size=20,ready=false;
 let serial=0,remote=[],queryKey='',pending=false;
 const canGoOnline=hosted||!!window.webkit?.messageHandlers?.searchOnline;
 $('network').hidden=!canGoOnline;
-if(hosted)$('online').checked=false;
+if(hosted)$('online').checked=true;
+function resetSearch(){
+ serial++;remote=[];pending=false;$('latest').textContent='';
+ if(hosted)cancelProductQuery()
+}
 const cleanQuery=()=>[...new Set($('q').value.trim().split(/[,，]/).map(s=>s.trim()).filter(Boolean))];
 function expand(words){
  const terms=new Set(words.map(norm).filter(Boolean));
@@ -238,15 +244,17 @@ function same(text,term){
 }
 function itemKey(r){
  const link=r[5].replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,'').toLowerCase();
+ if(hosted&&/^cpsc\.gov\/recalls\/\d{4}\/[^/]+/.test(link))return link.split(/[?#]/)[0];
  return r[1]==='us'&&r[9]?'us|'+r[9]:link.startsWith('cpsc.gov/recalls/')?link:r[1]+'|'+r[4]
 }
 function run(){
  if(!ready)return;
  const q=$('q').value.trim(),words=cleanQuery(),terms=expand(words),c=$('country').value,k=$('feed').value,a=$('start').value,z=$('end').value;
- if(q!==queryKey){serial++;remote=[];pending=false;queryKey=q;$('latest').textContent=''}
+ if(q!==queryKey){resetSearch();queryKey=q}
  const invalid=a&&z&&a>z?'起始日期晚于结束日期':q&&!terms.length?'请输入有效关键词':'';
  const expanded=terms.filter(t=>!words.map(norm).includes(t));
  $('alias').textContent=expanded.length?'同时检索 '+expanded.join('、')+'。标题命中优先，正文提到销售平台也可能匹配。':q?'编号和标题命中优先，正文提及仅供核对。':'';
+ if(hosted&&q)$('alias').textContent=(expanded.length?'同时检索 '+expanded.join('、')+'。':'')+'正文提及也可能匹配，请核对原文。';
  const exact=[],leading=[],primary=[],other=[],live=new Map(remote.map(r=>[itemKey(r),r]));
  const consider=r=>{
   if((c&&r[2]!==c)||(k&&r[1]!==k)||(a&&r[0]<a)||(z&&(!r[0]||r[0]>z)))return;
@@ -261,7 +269,7 @@ function run(){
   for(let row of data){
    if(live.size){
     const key=itemKey(row),updated=live.get(key);
-    if(updated){live.delete(key);if(updated[6]&&updated[6].length>row[6].length)row=updated}
+    if(updated){live.delete(key);if(hosted)row=combineNotice(row,updated);else if(updated[6]&&updated[6].length>row[6].length)row=updated}
    }
    consider(row)
   }
@@ -269,44 +277,60 @@ function run(){
  }
  if(remote.length)for(const group of [exact,leading,primary,other])group.sort((a,b)=>b[0].localeCompare(a[0]));
  hits=exact.concat(leading,primary,other);
+ if(hosted&&q){
+  hits.sort((a,b)=>b[0].localeCompare(a[0]));
+  if(!pending)describeProduct()
+ }
  page=0;render(invalid)
 }
 function submitQuery(){
+ if(hosted){
+  resetSearch();
+  if(!ready){queuedSearch=true;$('latest').textContent='基础库加载后将自动联网搜索…';return}
+ }
  run();
  const words=cleanQuery();
  if(!ready||!words.length||!canGoOnline||!$('online').checked||!expand(words).length)return;
  if(words.some(w=>w.length>160)){$('latest').textContent='关键词过长，仅显示本地结果。';return}
+ if(hosted&&$('start').value&&$('end').value&&$('start').value>$('end').value)return;
  const id=++serial;pending=true;
  $('latest').textContent='已显示已有记录，正在补查 OECD 公开资料…';
- if(hosted){onlineQuery(id,words);return}
+ if(hosted){
+  $('latest').textContent='正在按关键词查询 4 个在线来源，先显示已有记录…';
+  onlineQuery(id,words);return
+ }
  window.webkit.messageHandlers.searchOnline.postMessage({id,words:words.slice(0,4)})
 }
 window.finishOnline=function(id,result){
  if(id!==serial||queryKey!==$('q').value.trim()||!$('online').checked)return;
  pending=false;
  if(result.error){$('latest').textContent='联网补查未完成，保留本地结果。请在数据源中查看 OECD 网址。';return}
+ if(hosted){finishProduct(result);run();return}
  remote=result.rows.map(r=>{r[12]=true;return indexRow(r)});
  const message=result.audit.map(a=>a.term+' '+(a.error?'补查失败':a.read+' / '+a.total+(hosted?' 条索引':' 条，含 '+a.details+' 条详情'))).join('，');
  run();
  $('latest').textContent='OECD 补查　'+message+'。仅合并匹配项，网页关闭后不保留。'+(result.omitted?'本次仅查前三个词。':'')
 };
-$('online').onchange=()=>{serial++;pending=false;remote=[];$('latest').textContent='';run()};
-$('q').addEventListener('input',()=>{serial++;pending=false;remote=[];$('latest').textContent=''});
+$('online').onchange=()=>{resetSearch();run()};
+$('q').addEventListener('input',resetSearch);
 
 // Only the hosted edition loads this module. No personal search terms on page load.
 const sessionChecks=new Map(), marketChecks=new Map();
 let syncing=false,lastAttempt=0;
 const onlineDate=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});
 const officialEndpoint='https://globalrecalls.oecd.org/ws/search.xqy';
-async function readOfficial(url){
+async function readOfficial(url,signal,format='results'){
+ if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ const abort=()=>controller.abort();
+ signal?.addEventListener('abort',abort,{once:true});
  try{
   const resp=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
   if(!resp.ok)throw Error('HTTP '+resp.status);
   const page=await resp.json();
-  if(!Array.isArray(page.results))throw Error('返回格式异常');
+  if(!Array.isArray(format==='us'?page:page.results))throw Error('返回格式异常');
   return page;
- }finally{clearTimeout(timer)}
+ }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}
 }
 function validNotice(r){
  if(!r||!r[3]||!r[4]||!/^\d{4}-\d\d-\d\d$/.test(r[0])||r[0]>onlineDate()||r[0]<'1970-01-01')return false;
@@ -321,23 +345,25 @@ function marketRecord(x){
  const info=[['product.desc','产品描述'],['product.modelAndVolume','型号或批次'],['hazard','风险'],['action','处理措施'],['units','涉及数量']].filter(([k])=>typeof x[k]==='string'&&x[k]&&x[k]!=='N/A').map(([k,v])=>v+' '+x[k]).join(' ');
  return [String(x.date||'').slice(0,10),us?'us':'oecd',cc,String(x['product.name']||x['product.type']||'').trim(),ref,url,info,'OECD 在线索引',us?id.replace(/^(\d{2})(\d{3})$/,'$1-$2'):id,id]
 }
-async function getOECD(q){
- const args=new URLSearchParams({q,start:'0',end:'20',lang:'en',uiLang:'en',sort:'date',order:'desc'});
- const page=await readOfficial(officialEndpoint+'?'+args);
+async function getOECD(q,signal,offset=0){
+ const args=new URLSearchParams({q,start:offset,end:offset+20,lang:'en',uiLang:'en',sort:'date',order:'desc'});
+ const page=await readOfficial(officialEndpoint+'?'+args,signal);
  const rows=page.results.slice(0,20).map(marketRecord).filter(validNotice);
  if(page.results.length&&!rows.length)throw Error('没有有效公告');
- return {rows,total:Number(page.total)||0}
+ return {rows,total:Number(page.total)||0,count:page.results.length}
 }
-async function govUK(){
- const page=await readOfficial('https://www.gov.uk/api/search.json?filter_content_store_document_type=product_safety_alert_report_recall&count=20&start=0&order=-public_timestamp');
- return page.results.filter(x=>x.link?.startsWith('/product-safety-alerts-reports-recalls/')).map(x=>[x.public_timestamp.slice(0,10),'gb','GB',x.title,x.link.split('/').filter(Boolean).pop(),'https://www.gov.uk'+x.link,x.description||'','GOV.UK 在线目录 · 公开时间','','']).filter(validNotice)
+async function govUK(term,signal){
+ const page=await readOfficial('https://www.gov.uk/api/search.json?filter_content_store_document_type=product_safety_alert_report_recall&start=0&order=-public_timestamp&'+new URLSearchParams(term?{count:100,q:term}:{count:20}),signal);
+ const rows=page.results.filter(x=>x.link?.startsWith('/product-safety-alerts-reports-recalls/')).map(x=>[x.public_timestamp.slice(0,10),'gb','GB',x.title,x.link.split('/').filter(Boolean).pop(),'https://www.gov.uk'+x.link,x.description||'','GOV.UK 在线目录 · 公开时间','','']).filter(validNotice)
+ return term?{rows,total:page.total,count:page.results.length}:rows
 }
-async function france(){
- const page=await readOfficial('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-espaces/records?order_by=date_publication%20desc&limit=20');
- return page.results.map(x=>{
+async function france(term,signal){
+ const page=await readOfficial('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-espaces/records?order_by=date_publication%20desc&'+new URLSearchParams(term?{limit:100,where:'search(*, '+JSON.stringify(term)+')'}:{limit:20}),signal);
+ const rows=page.results.map(x=>{
   const facts=[x.marque_produit,x.libelle,x.modeles_ou_references,x.motif_rappel,x.conduites_a_tenir_par_le_consommateur,''].map(v=>String(v||''));
   return [String(x.date_publication||'').slice(0,10),'fr','FR',facts.slice(0,2).filter(Boolean).join(' · '),String(x.numero_fiche||x.id||''),x.lien_vers_la_fiche_rappel||x.lien_vers_affichette_pdf,facts.slice(2).join(' '),'RappelConso 在线公告','','',facts]
  }).filter(validNotice)
+ return term?{rows,total:page.total_count,count:page.results.length}:rows
 }
 function applyLive(rows){
  if(!rows.length)return;
@@ -365,7 +391,7 @@ function describeSession(){
  const ok=a.filter(x=>x.ok).length,good=m.filter(x=>x.ok).length;
  const state=ok+good===0?'连接未成功，保留已有记录':ok===3&&good===m.length?'已联网':'部分来源已联网';
  $('syncState').textContent=state+'　'+stamp(new Date())+'（北京）';
- $('syncStats').textContent='最新公告接口 '+ok+'/3　·　OECD 市场补查 '+good+'/'+m.length+'　·　合并后可检索 '+fmt(data.length)+' 条';
+ $('syncStats').textContent='打开页面时检查的公告源 '+ok+'/3　·　OECD 市场补查 '+good+'/'+m.length+'　·　合并后可检索 '+fmt(data.length)+' 条';
  $('syncReport').textContent=liveStatusText()+'。每项读取最近 20 条，重复记录合并。市场补查不代表原监管网站已恢复。';
  $('syncBox').dataset.health=ok+good===0?'failed':ok===3&&good===m.length?'ok':'partial'
 }
@@ -401,26 +427,140 @@ async function loadSession(){
  }catch(e){$('syncState').textContent='本次更新未完成，保留已有记录';$('syncBox').dataset.health='failed'}
  finally{syncing=false;$('syncNow').disabled=false}
 }
-async function onlineQuery(id,words){
- const terms=[...new Set(words.map(w=>meta.aliases.find(a=>a.some(x=>norm(x)===norm(w)))?.[0]||w))];
- const rows=[],audit=[];
- await Promise.all(terms.slice(0,3).map(async term=>{
-  try{const a=await getOECD(term);rows.push(...a.rows);audit.push({term,total:a.total,read:a.rows.length,details:0})}
-  catch{audit.push({term,error:true})}
- }));
- window.finishOnline(id,{rows,audit,omitted:terms.length>3})
-}
 window.currentCheck=r=>sessionChecks.get(r.key)||(r.alternative&&marketChecks.get(r.region));
-$('syncNow').onclick=loadSession;
-window.addEventListener('online',loadSession);
-window.addEventListener('pageshow',e=>{if(e.persisted)loadSession()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastAttempt>900000)loadSession()});
+$('syncNow').onclick=refreshPage;
+window.addEventListener('online',refreshPage);
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshPage()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastAttempt>900000)refreshPage()});
 window.addEventListener('offline',()=>{$('syncState').textContent='网络已断开，保留已有记录';$('syncBox').dataset.health='failed'});
+
+
+let productRequest=null,productStatus=null,queuedSearch=false,submittedTerm='';
+const productNames=[
+ ['kettle','bouilloire','电水壶','电热水壶','烧水壶','水壶','kettles','bouilloires'],
+ ['stroller','poussette','婴儿车','婴儿推车','strollers','pushchair','poussettes'],
+ ['blender','mixeur','搅拌机','料理机','blenders'],
+ ['toaster','grille-pain','烤面包机','多士炉','toasters'],
+ ['coffee maker','cafetière','咖啡机','coffee machine','coffee makers'],
+ ['hair straightener','lisseur','直发器','直发夹','hair straighteners'],
+ ['curling iron','fer à boucler','卷发棒','卷发器','curling irons'],
+ ['vacuum cleaner','aspirateur','吸尘器','vacuum cleaners'],
+ ['electric blanket','couverture chauffante','电热毯','electric blankets'],
+ ['heater','radiateur','取暖器','暖风机','heaters'],
+ ['charger','chargeur','充电器','chargers'],
+ ['battery','batterie','电池','batteries'],
+ ['toy','jouet','玩具','toys','jouets'],
+ ['fan','ventilateur','电风扇','风扇','fans'],
+ ['rice cooker','cuiseur à riz','电饭煲','电饭锅','rice cookers'],
+ ['hair dryer','sèche-cheveux','电吹风机'],
+ ['power bank','batterie externe','powerbank'],
+ ['air fryer','friteuse à air','airfryer'],
+ ['dumbbells','haltères','haltère'],
+ ['adjustable dumbbells','haltères réglables']
+];
+for(const group of productNames){
+ const known=meta.aliases.find(g=>g[0]===group[0]);
+ if(known)known.push(...group.filter(v=>!known.includes(v)));else meta.aliases.push(group)
+}
+function cancelProductQuery(){
+ productRequest?.abort();productRequest=null;productStatus=null;queuedSearch=false;submittedTerm='';
+ $('latest').removeAttribute('data-health')
+}
+function refreshPage(){
+ loadSession();
+ if(ready&&!pending&&submittedTerm&&submittedTerm===$('q').value.trim()&&$('online').checked)submitQuery()
+}
+function combineNotice(old,fresh){
+ const r=fresh.slice();
+ if(!r[13]&&old[13])r[13]=old[13];
+ else if(old[13])r[13]=r[13].map((x,i)=>x||old[13][i]);
+ if(old[6]&&!r[6])r[6]=old[6];
+ if(!r[8])r[8]=old[8];
+ if(!r[9])r[9]=old[9];
+ indexRow(r);
+ if(old[6]&&r[6]!==old[6])r[10]+=old[10];
+ return r
+}
+async function cpsc(term,signal){
+ const number=/^\d\d-?\d{3}$/.test(term);
+ const params=new URLSearchParams({format:'json',...(number?{RecallNumber:term.replace('-','')}:{RecallTitle:term})});
+ const raw=await readOfficial('https://www.saferproducts.gov/RestWebServices/Recall?'+params,signal,'us');
+ const rows=raw.map(x=>{
+  const parts=(field,key='Name')=>[...new Set((x[field]||[]).map(v=>v[key]).filter(Boolean))].join(' · ');
+  const id=String(x.RecallNumber||'').replace('-',''),num=id.replace(/^(\d{2})(\d{3})$/,'$1-$2');
+  const facts=['',parts('Products'),parts('Products','Model'),parts('Hazards'),parts('Remedies'),parts('Products','NumberOfUnits')];
+  const body=[x.Description,...facts,parts('Manufacturers'),parts('Importers'),parts('Retailers'),parts('Injuries')].filter(Boolean).join('\n');
+  return [String(x.RecallDate||'').slice(0,10),'us','US',x.Title,x.URL,x.URL,body,'CPSC 官方召回公告',num,id,facts]
+ }).filter(validNotice).sort((a,b)=>b[0].localeCompare(a[0]));
+ return {rows,total:raw.length,count:raw.length}
+}
+async function oecdProduct(term,signal){
+ const first=await getOECD(term,signal);
+ const offsets=[20,40].filter(n=>n<first.total);
+ const more=await Promise.allSettled(offsets.map(n=>getOECD(term,signal,n)));
+ for(const page of more){
+  if(page.status==='fulfilled'){first.rows.push(...page.value.rows);first.count+=page.value.count}
+  else first.error='部分分页未读取'
+ }
+ return first
+}
+function describeProduct(){
+ const out=$('latest');
+ if(!productStatus){
+  out.textContent=$('online').checked?'点击搜索以联网查询当前关键词。':'联网查询已关闭，仅显示页面已有记录。';return
+ }
+ const {audit,checked,omitted,untranslated}=productStatus;
+ const good=audit.filter(a=>a.ok&&!a.error).length;
+ out.dataset.health=good===audit.length?'ok':'partial';
+ const state=good===audit.length?'查询完成':audit.some(a=>a.ok)?'部分来源未完成':'联网查询失败，仅显示已有记录';
+ const n=hits.filter(r=>r[14]).length;
+ const counts=audit.map(a=>a.name+'「'+a.term+'」'+(a.ok?a.n+'/'+a.total:'')+(a.error?' '+a.error:'')).join('，');
+ out.textContent=state+' · '+stamp(checked)+'（北京） · 当前筛选中本次联网匹配 '+n+' 条。'+
+  '各来源读取数/返回总数　'+counts+'。'+
+  (audit.some(a=>a.n<a.total)?'部分来源仅读取最近一批。':'')+
+  (omitted?'仅联网查询前三组。':'')+(untranslated?'部分中文词按原文提交，可用逗号补充英文或当地名称。':'')
+}
+function finishProduct(result){
+ productRequest=null;productStatus=result;
+ const unique=new Map();
+ for(const raw of result.rows){
+  const r=indexRow(raw);r[12]=true;r[14]=true;
+  const key=itemKey(r),prev=unique.get(key);
+  if(!prev||r[7].startsWith('CPSC')||!prev[6])unique.set(key,r)
+ }
+ remote=[...unique.values()]
+}
+
+async function onlineQuery(id,words){
+ const controller=productRequest=new AbortController(),signal=controller.signal;
+ submittedTerm=$('q').value.trim();
+ const terms=[...new Set(words.map(w=>meta.aliases.find(g=>g.some(v=>norm(v)===norm(w)))?.[0]||w))];
+ const jobs=[];
+ for(const term of terms.slice(0,3)){
+  const fr=productNames.find(g=>g[0]===term)?.[1]||term;
+  jobs.push(['美国 CPSC',term,cpsc],['OECD',term,oecdProduct],['英国 GOV.UK',term,govUK],['法国 RappelConso',fr,france])
+ }
+ const batches=await Promise.all(jobs.map(async ([name,term,fetcher])=>{
+  const check={name,term,ok:false,n:0};
+  let rows=[];
+  try{
+   const page=await fetcher(term,signal);
+   rows=page.rows;
+   check.n=rows.length;check.total=page.total??page.count;
+   check.ok=true;
+   if(page.error||rows.length<page.count||(!page.count&&check.total))check.error=page.error||'部分记录无效'
+  }catch(e){check.error=e.name==='AbortError'?'请求超时':e.name==='TypeError'?'无法连接':e.message}
+  check.checked=new Date().toISOString();
+  return {check,rows}
+ }));
+ if(signal.aborted||id!==serial)return;
+ window.finishOnline(id,{rows:batches.flatMap(b=>b.rows),audit:batches.map(b=>b.check),checked:new Date().toISOString(),omitted:terms.length>3,untranslated:terms.some(t=>/[\u3400-\u9fff]/.test(t))})
+}
 
 function render(msg=''){
  if($('src').open)renderBoard();
  $('num').textContent=fmt(hits.length)+' 条来源记录';let start=page*size;
- $('rows').innerHTML=hits.length?'<div class="row head"><span>来源日期</span><span>产品或公告标题</span><span>市场</span><span>来源</span><span></span></div>'+hits.slice(start,start+size).map((r,i)=>'<button class="row" data-i="'+(start+i)+'"><time>'+html(r[0]||'日期待核')+'</time><b>'+html(r[3])+(r[8]?'<small>编号 '+html(r[8])+'</small>':'')+'</b><span>'+html(label(r[2]))+'</span><span>'+html(src[r[1]].name)+(r[12]?' · 在线':'')+(src[r[1]].error?' · 历史缓存':'')+'</span><span class="arrow">›</span></button>').join(''):'<div class="blank">'+html(msg||'当前检索范围内没有匹配记录。可尝试当地语言、别名或型号。')+'<a href="#src" id="review">查看待核查网址 ↓</a></div>';
+ $('rows').innerHTML=hits.length?'<div class="row head"><span>来源日期</span><span>产品或公告标题</span><span>市场</span><span>来源</span><span></span></div>'+hits.slice(start,start+size).map((r,i)=>'<button class="row" data-i="'+(start+i)+'"><time>'+html(r[0]||'日期待核')+'</time><b>'+html(r[3])+(r[8]?'<small>编号 '+html(r[8])+'</small>':'')+'</b><span>'+html(label(r[2]))+'</span><span>'+html(src[r[1]].name)+(r[14]?' · 本次检索':r[12]?' · 在线':src[r[1]].error?' · 历史缓存':'')+'</span><span class="arrow">›</span></button>').join(''):'<div class="blank">'+html(msg||'当前检索范围内没有匹配记录。可尝试当地语言、别名或型号。')+'<a href="#src" id="review">查看待核查网址 ↓</a></div>';
  if($('review'))$('review').onclick=showSources;
  $('prev').disabled=page===0;$('next').disabled=start+size>=hits.length;$('pg').textContent=(hits.length?page+1:0)+' / '+Math.ceil(hits.length/size)
 }
@@ -439,7 +579,7 @@ async function init(){
  for(let c of [...new Set(data.map(r=>r[2]))].sort())$('country').add(new Option(label(c)+' · '+c,c));
  for(let k of Object.keys(src))$('feed').add(new Option(src[k].name+(src[k].error?' · 未读取':''),k));
  $('summary').innerHTML='<span>'+fmt(data.length)+' 条基础记录　·　'+(sources.length-failed.length)+' / '+sources.length+' 个入口已读取　·　日期隔离 '+meta.quarantine+' 条'+(meta.checks.failed.length?'　⚠ '+meta.checks.failed.length+' 项抽查异常':'')+'</span><span>基础库最近采集 '+stamp([...sources,...meta.archives].map(x=>x.checked).filter(Boolean).sort().pop())+' 北京时间</span>';
- ready=true;run();if(hosted)loadSession()
+ ready=true;run();if(hosted){loadSession();if(queuedSearch)submitQuery()}
 }
 init().catch(e=>{$('num').textContent='索引加载失败，请使用新版浏览器打开本地文件。';console.error(e)});
 </script><script data-page="search">
@@ -595,10 +735,6 @@ const reportColumns=[
  ['型号 / 批次',55,'id'],['风险摘要',44],['处理措施',38],['数量（原文口径）',38],
  ['公告来源',24,'notice'],['问题分组',26],['备注 / 缺口',70],['证据状态',26]
 ];
-const evidenceColumns=[
- ['经验编号',21,'id'],['公告编号',25,'id'],['日期',16,'date'],['市场',18],['品牌',23],['产品',39],['型号或批次',42,'id'],
- ['风险描述',52],['处理措施',52],['数量原文',26],['证据类型',18],['证据状态',18],['备注',40],['原文或来源网址',48,'url'],['内部证据编号',22,'id']
-];
 const detailLabels=/(?:^| )(产品描述|产品编码|GTIN|型号或批次|风险|处理措施|事故与伤害|涉及数量|制造商|经销或进口企业|公告图片说明) /g;
 function announcement(r){
  const [date,feed,cc,title,ref,url,body,kind,no]=r;
@@ -640,14 +776,15 @@ function announcement(r){
   action=body.split('。').find(s=>/将为消费者|免费(?:更换|维修|退货)|退货退款/.test(s))
  }
  if(!risk)risk=title.match(/(?:due to (?:a |an )?|presents? (?:a |an )?)([^.]*?(?:hazards?|risks?)\b.*)$/i)?.[1];
+ if(!model&&feed==='us')model=body.match(/\b(?:model|lot|batch)(?:\s+(?:code|no\.?|number))?\s*(?:is\s+|[:#]\s*)?\s*\b([A-Z0-9][A-Z0-9._/-]*\d[A-Z0-9._/-]*)\b/i)?.[1];
  if(!model)model=title.match(/\b(?:model|lot|batch)(?:\s+(?:code|no\.?|number))?\s*[:#]?\s+([A-Z0-9][A-Z0-9._/-]*\d[A-Z0-9._/-]*)\b/i)?.[1];
  if(!product)product=rawTitle;
  if(!number)notes.push('未取得公告编号');
  if(!brand)notes.push('品牌待核实');
  const hasFields=!!(body||risk||action||units||model);
  if(!hasFields)notes.push('仅有标题或索引');
- if(r[12])notes.push('联网补查');
- if(src[feed].error)notes.push('历史缓存');
+ if(r[12])notes.push(r[14]?'本次检索':'联网补查');
+ if(!r[12]&&src[feed].error)notes.push('历史缓存');
  const state=hasFields?'已采集，待复核':'索引待复核';
  return [number,market,date,brand,product,model,risk,action,units,url,'',notes.filter(Boolean).join(' · '),state]
 }
@@ -662,22 +799,70 @@ function explanation(rows,corrective,scope){
  const regions=new Map();
  for(const row of rows)regions.set(row[1],(regions.get(row[1])||0)+1);
  const acquired=[...sources,...meta.archives].map(x=>x.checked).filter(Boolean).sort().pop();
- const lines=[[hosted&&[...sessionChecks.values(),...marketChecks.values()].some(x=>x.ok)?clock().slice(0,10):acquired?timeCN(acquired).slice(0,10):'',rows.length,'未归组',corrective.length],[],['国家 / 地区','已收集公告数','口径','']];
+ const lines=[[hosted&&[...sessionChecks.values(),...marketChecks.values()].some(x=>x.ok)?clock().slice(0,10):acquired?timeCN(acquired).slice(0,10):'',rows.length,'待复核',corrective.length],[],['国家 / 地区','已收集公告数','口径','']];
  for(const [market,n] of [...regions].sort((a,b)=>b[1]-a[1]))lines.push([market,n,'来源记录','']);
- const bands=[8,7+lines.length];lines.push([],['检索与核查范围'],[scope],['按来源计数，包含安全警报和事故通报。多国、转发和语言版本可能重叠。'],['“相关整改”按标题明确提到纠正计划或整改的记录单列。问题分组留待人工确认。'],['日期沿用来源日期，可能是更新日。空白表示尚无可核实字段，原始内容见“检索结果”。'],['基础库上次直接读取成功 '+(sources.length-failed.length)+' / '+sources.length+' 个入口。访问失败的入口保留历史数据，详见来源核查。']);
+ const bands=[8,7+lines.length];lines.push([],['检索与核查范围'],[scope],['按来源计数，包含安全警报和事故通报。多国、转发和语言版本可能重叠。'],['“相关整改”按标题明确提到纠正计划或整改的记录单列。问题分组留待人工确认。'],['“失效经验”按公告建立待复核草稿，含相关整改。相同的 CPSC 或 Safety Gate 原文共用经验编号。用经验编号在“关联公告”中核对原文。'],['类别与评审建议依据公开风险用词生成。跨市场重复公告尚未归组，草稿数量不代表独立失效数。'],['日期沿用来源日期，可能是更新日。空白表示尚无可核实字段，原始内容见“检索结果”。'],['基础库上次直接读取成功 '+(sources.length-failed.length)+' / '+sources.length+' 个入口。访问失败的入口保留历史数据，详见来源核查。']);
  return [{...sheet('检索说明','全球召回检索范围与数据口径','',[['截至日期',104],['主体公告数',23],['产品问题组',23],['相关历史 / 整改',23]],lines.map(r=>[r[0],r[1],r[2],r[3]])),summary:true,bands}]
 }
+// Public notices are review candidates, not confirmed causes.
+const riskReviews=[
+ [/electric(?:al)? shock|electrocution|触电|电击|choc électrique|électrocution/i,'触电','绝缘或防水失效是否可能使可触及部件带电？','复查绝缘、防水和可触及性','按适用标准验证耐压、泄漏电流和受潮后安全性','查绝缘材料、装配防错及电气安全测试记录'],
+ [/fire hazard|risk of fire|overheat|thermal runaway|火灾|起火|过热|incendie|surchauffe/i,'过热或起火','异常工况下是否存在局部过热？','复查散热路径、温控及独立保护','验证温升及异常工况下的保护动作','核对保护件规格、替代料审批和批次追溯'],
+ [/choking|窒息|étouffement/i,'窒息','是否会产生可吞咽的小部件？','复查可拆卸部件与连接结构','按适用年龄和标准评估小零件及滥用后脱落','检查连接工艺、首件确认和保持力记录'],
+ [/scald|burn hazard|risk of burns?|烫伤|灼伤|brûlure/i,'烫伤或灼伤','能否接触高温表面或逸出的热介质？','复查隔热、防护和密封设计','验证可触及表面温度及异常使用时的防护','核查隔热件、密封件及装配一致性'],
+ [/impact hazard|fall hazard|撞击|跌落|chute/i,'撞击或跌落','承载或锁止部位是否可能失效？','复查承载路径、锁止和误操作防护','验证额定载荷、循环使用及锁止保持能力','核查关键尺寸、锁止装配和功能检验记录'],
+ [/laceration|cut hazard|割伤|切伤|coupure/i,'割伤','是否可能接触锐边或破损部件？','复查锐边、护罩和结构强度','验证耐久后的可触及性和锐边','核查去毛刺工序及关键件来料记录']
+];
+function lessonKey(r){
+ const link=r[5].replace(/^https?:\/\/(www\.)?/i,'').replace(/[?#].*$/,'').replace(/\/$/,'').toLowerCase();
+ // Only canonical notice pages can group records from different sources.
+ if(/^cpsc\.gov\/recalls\/\d{4}\/[^/]+$/.test(link)||/^ec\.europa\.eu\/safety-gate-alerts\/screen\/webreport\/alertdetail\/\d+$/.test(link))return link;
+ return itemKey(r)
+}
+function candidateId(key){
+ let a=2166136261,b=5381;
+ for(let i=0;i<key.length;i++){a=Math.imul(a^key.charCodeAt(i),16777619);b=Math.imul(b,33)^key.charCodeAt(i)}
+ return 'LL-'+[a,b].map(n=>(n>>>0).toString(36).toUpperCase().padStart(7,'0')).join('')
+}
+function draftLesson(id,a,r){
+ const risk=a[6]||'',reviews=riskReviews.filter(([re])=>re.test(risk||r[3]));
+ const column=(i,fallback)=>reviews.map(v=>v[i]).join('\n')||fallback;
+ const category=column(1,'待分类'),subject=a[4]||r[3];
+ return [id,subject+' · '+category,category,'待复核',1,a[1],risk||'风险待核实，见关联公告原文',
+  [subject,a[5],a[1]].filter(Boolean).join(' · '),column(2,'待核对失效表现、使用场景与涉及批次'),'待核实','',
+  column(3,'核对原文后评估同类产品的设计风险'),column(4,'确认失效模式后制定验证方案及判据'),
+  column(5,'核查涉事批次、物料变更及出厂检验记录'),'待收集原文、调查记录和验证报告','','']
+}
+
 function publicWorkbook(scope){
- const details=[],other=[],associated=el('export-layout')?.value==='evidence';
+ const details=[],other=[],groups=new Map(),evidence=[],used=new Set(),associated=el('export-layout')?.value==='evidence';
  for(const r of hits){
-  const a=announcement(r);
-  if(associated)details.push(['',a[0],a[2],a[1],...a.slice(3,9),r[7]||src[r[1]].name,a[12],a[11],a[9],'']);
-  else if(/\bcorrective action (?:program(?:me)?|plan)\b|整改(?:计划|措施|公告)/i.test(r[3]))other.push(a);
+  const a=announcement(r),key=lessonKey(r);
+  let group=groups.get(key);
+  if(!group){
+   const base=candidateId(key);
+   let id=base,n=1;
+   while(used.has(id))id=base+'-'+(++n);
+   used.add(id);
+   group={id,record:r,fields:a.slice(),markets:new Set(),risks:new Set()};
+   groups.set(key,group)
+  }
+  const {id,fields}=group;
+  group.markets.add(a[1]);if(a[6])group.risks.add(a[6]);
+  for(const i of [3,4,5,6])if(!fields[i]&&a[i])fields[i]=a[i];
+  evidence.push([id,a[0],a[2],a[1],...a.slice(3,9),r[7]||src[r[1]].name,a[12],a[11],a[9],'']);
+  if(/\bcorrective action (?:program(?:me)?|plan)\b|整改(?:计划|措施|公告)/i.test(r[3]))other.push(a);
   else details.push(a)
  }
- if(associated)return splitTab('关联公告','全球召回关联公告与证据',scope+'，经验编号与内部证据编号留空',evidenceColumns,details);
+ const lessons=Array.from(groups.values(),g=>{
+  g.fields[1]=[...g.markets].join('、');g.fields[6]=[...g.risks].join('\n');
+  return draftLesson(g.id,g.fields,g.record)
+ });
+ const drafts=splitTab('失效经验','历史失效经验 · 待复核',scope+'，同一美国或欧盟原文的来源可共用编号。调查假设和建议待验证',lessonColumns,lessons);
+ const links=splitTab('关联公告','经验对应的公告与证据',scope+'，按经验编号对应失效经验，内部证据待补充',evidenceColumns,evidence);
+ if(associated)return [...links,...drafts];
  const [first,...rest]=splitTab('召回明细','全球公开召回明细',scope,reportColumns,details,{detail:true});
- return [first,
+ return [first,...drafts,...links,
   ...explanation(details,other,scope),
   ...splitTab('相关整改','相关历史召回与整改线索','单独列示，不重复计入召回明细',reportColumns,other,{detail:true}),...rest]
 }
@@ -687,10 +872,10 @@ function auditScope(r){
 }
 function sessionSheet(){
  if(!hosted)return [];
- const checks=[...sessionChecks.values(),...marketChecks.values()];
+ const checks=[...(productStatus?.audit||[]),...sessionChecks.values(),...marketChecks.values()];
  return [sheet('本次联网','本次网页联网记录',syncing?'正在读取，部分结果尚未返回':'仅本次网页会话，条数为读取的索引数，重复项合并后参与检索',[
   ['官方接口',32],['本次读取时间（北京）',25],['本次结果',26],['读取条数',16,'n'],['核查范围',55]
- ],checks.map(c=>[c.name,timeCN(c.checked),c.ok?'已读取':c.error,c.ok?c.n:null,'最近 20 条公开索引，未覆盖全部历史记录']))]
+ ],checks.map(c=>[c.name,timeCN(c.checked),c.error||'已读取',c.ok||c.n?c.n:null,c.term?'按词查询「'+c.term+'」 · 来源返回总数 '+(c.total??'未知')+' · 按来源日期取最近记录，未必覆盖全部':'打开页面时读取最近 20 条公开索引']))]
 }
 function followupSheet(list,scope){
  const counts=new Map(),fallback=new Map(),titles=new Map();
@@ -732,6 +917,12 @@ const desc=a=>a.filter(Boolean).join('，');
 const sheet=(name,title,scope,cols,rows)=>({name,title,scope,cols,rows});
 const timeCN=s=>s?new Date(s).toLocaleString('sv-SE',{timeZone:'Asia/Shanghai'}):'';
 const linkCol=['原文或来源网址',48,'url'];
+const lessonColumns=[
+   ['经验编号',21,'id'],['经验主题',40],['类别',19],['审核状态',16],['版本',10,'n'],['相关市场',23],['来源风险描述',50],['适用范围',41],['调查假设',46],['已核实根因',40],['根因证据',25],['设计评审',44],['验证试验',44],['量产与供应商',44],['验收证据',43],['责任人',17],['期限',16,'date']
+  ];
+const evidenceColumns=[
+   ['经验编号',21,'id'],['公告编号',25,'id'],['日期',16,'date'],['市场',18],['品牌',23],['产品',39],['型号或批次',42,'id'],['风险描述',52],['处理措施',52],['数量原文',26],['证据类型',18],['证据状态',18],['备注',40],linkCol,['内部证据编号',22,'id']
+  ];
 const sourceTable=(list,regional=false,scope='')=>sheet('来源核查','公告采集范围与访问记录',scope,[
  ['数据来源',27],['市场或地区',19],['状态',17],[regional?'本次读取':'上次采集条数',17,'n'],[regional?'核查时间（北京）':'基础库采集时间（北京）',26],['上次成功（北京）',24],['采集范围',52],['未读取原因',39],['实际访问网址',50,'url'],['机构入口',45,'url'],...(!regional?[['本地库存',15,'n'],['最早日期',17,'date'],['最晚日期',17,'date'],['日期未明',15,'n']]:[])
 ],list.map(r=>[r.name,regional?names[r.region]:label(r.region),r.status||(r.error?'未读取':'已读取'),r.count,timeCN(r.checked),timeCN(r.last_ok),r.scope,r.error,r.url,r.page,...(!regional?[r.stored,r.earliest,r.latest,r.undated]:[])]));
@@ -759,7 +950,7 @@ function selection(onlyUrls){
 
   if(!hits.length)return [];
   const filters=desc([q,selected('country'),selected('feed'),el('start').value&&'自 '+el('start').value,el('end').value&&'至 '+el('end').value]);
-  const rows=hits.map(r=>[r[0],label(r[2]),r[3],src[r[1]].name,r[8]||r[4],r[7],r[6],r[5],r[12]?'联网补查':src[r[1]].error?'历史缓存':'已读取']);
+  const rows=hits.map(r=>[r[0],label(r[2]),r[3],src[r[1]].name,r[8]||r[4],r[7],r[6],r[5],r[14]?'本次检索':r[12]?'联网补查':src[r[1]].error?'历史缓存':'已读取']);
   const cols=[
    ['来源日期',17,'date'],['市场',20],['产品或公告标题',56],['来源机构',27],['来源编号',29,'id'],['公告类型或日期说明',23],['公告内容（原文）',85],linkCol,['采集状态',16]
   ];
@@ -777,11 +968,7 @@ function selection(onlyUrls){
   const scope=desc([q,selected('cat'),selected('country'),selected('status')]);
   const a=shown.map(x=>{const d=x.draft;return [x.id,d.title,d.category,x.status,x.rev,uniq(x.sources.map(s=>market(s.country))).join('、'),uniq(x.sources.map(s=>s.hazard)).join('\n'),d.scope,d.hypothesis,d.cause,d.cause_ref,d.design,d.test,d.process,d.evidence,d.owner,d.due]});
   const b=shown.flatMap(x=>x.sources.map(s=>[x.id,s.id,s.date,market(s.country),s.brand,s.product,s.models,s.hazard,s.remedy,s.units,s.kind,s.quality,s.notes,s.source_url,s.evidence_ref]));
-  return [sheet('失效经验','Conair 历史失效经验',scope||'全部经验',[
-   ['经验编号',21,'id'],['经验主题',40],['类别',19],['审核状态',16],['版本',10,'n'],['相关市场',23],['来源风险描述',50],['适用范围',41],['调查假设',46],['已核实根因',40],['根因证据',25],['设计评审',44],['验证试验',44],['量产与供应商',44],['验收证据',43],['责任人',17],['期限',16,'date']
-  ],a),sheet('关联公告','Conair 经验对应的公告与证据','保留入选经验在各市场的全部来源',[
-   ['经验编号',21,'id'],['公告编号',25,'id'],['日期',16,'date'],['市场',18],['品牌',23],['产品',39],['型号或批次',42,'id'],['风险描述',52],['处理措施',52],['数量原文',26],['证据类型',18],['证据状态',18],['备注',40],linkCol,['内部证据编号',22,'id']
-  ],b)];
+  return [sheet('失效经验','Conair 历史失效经验',scope||'全部经验',lessonColumns,a),sheet('关联公告','Conair 经验对应的公告与证据','保留入选经验在各市场的全部来源',evidenceColumns,b)];
  }
  if(kind==='directory'){
   const rows=[],urls=[];
@@ -820,6 +1007,10 @@ function mount(parent,onlyUrls=false){
  b.onclick=async()=>{
   document.querySelectorAll('.excel-info').forEach(x=>x.textContent='');b.disabled=true;b.textContent='生成中…';
   try{
+   if(kind==='search'&&hosted&&!onlyUrls){
+    if(pending){msg.textContent='正在联网检索，完成后即可导出。';return}
+    if(el('q').value.trim()&&el('online').checked&&!productStatus){msg.textContent='请先点击搜索，待联网检索结束后导出。';return}
+   }
    const sheets=selection(onlyUrls);
    if(!sheets.length){msg.textContent=onlyUrls==='pending'?'当前没有待补查的来源。':'没有可导出的记录，请检查筛选条件或等待加载完成。';return}
    const count=kind==='search'&&!onlyUrls?hits.length:sheets[0].rows.length,query=onlyUrls?'':el('q').value.trim().replace(/[\\/:*?"<>|\x00-\x1f]/g,' ').slice(0,32);
